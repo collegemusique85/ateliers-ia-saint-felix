@@ -3053,7 +3053,7 @@ Ne réécris aucun exercice. Termine par la liste des numéros rouges.
      "Refaites vos trois exemples sur la page publiée. Si un résultat diffère, ne donnez pas l'adresse."]}
   ],
   encarts:[
-   {place:"apres", titre:"Où héberger l'appli : trois options, sans en imposer une",
+   {place:"prompts", replie:true, titre:"Où héberger l'appli : trois options, sans en imposer une",
     intro:["Publier, c'est donner une adresse au fichier. Les conditions ci-dessous ont été relevées le 29 novembre 2026 dans l'aide de chaque éditeur : relisez-les avant de publier."],
     cols:["Option","Gratuit ?","Ce qu'il faut faire","À savoir"],
     rows:[
@@ -4233,11 +4233,11 @@ function viewAtelier(a){
 
   /* Encarts optionnels d'une fiche (tableaux, listes, avertissements), avant ou après les paliers. */
   const encart = place => (f.encarts || []).filter(e => (e.place || "apres") === place).map(e =>
-    `<section class="blk"><h3>${ic("info")}${esc(e.titre)}</h3>${(e.intro || []).map(p => `<p>${esc(fill(p))}</p>`).join("")}${
+    `<section class="blk">${e.replie ? `<details class="fold"><summary><h3>${ic("info")}${esc(e.titre)}</h3></summary>` : `<h3>${ic("info")}${esc(e.titre)}</h3>`}${(e.intro || []).map(p => `<p>${esc(fill(p))}</p>`).join("")}${
       e.rows ? `<div class="tw"><table><thead><tr>${e.cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${e.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : ""}${
       e.items ? `<ul class="tight">${e.items.map(t => `<li>${esc(fill(t))}</li>`).join("")}</ul>` : ""}${
       e.warn ? `<div class="warn">${esc(e.warn)}</div>` : ""}${
-      e.note ? `<p class="note">${esc(e.note)}</p>` : ""}</section>`).join("");
+      e.note ? `<p class="note">${esc(e.note)}</p>` : ""}${e.replie ? "</details>" : ""}</section>`).join("");
 
   return head + choix + `
   <section class="blk"><h3>${ic("idee")}L'idée</h3>${f.idee.map(p => `<p>${esc(p)}</p>`).join("")}
@@ -4263,6 +4263,8 @@ function viewAtelier(a){
     <h4 class="sub">${esc(T.ensuite || "Ensuite")}</h4><div class="prompts">${f.ensuite.map(p => prompt(p)).join("")}</div>
     <h4 class="sub">${esc(T.controle || "Pour le palier 3")}</h4>
     <details class="more"><summary>${esc(T.resume || "Le relecteur (D) et la vérification durcie (E)")}</summary><div class="prompts">${f.controle.map(p => prompt(p)).join("")}</div></details></section>
+
+  ${encart("prompts")}
 
   <section class="blk"><h3>${ic("carnet")}Scénario type · ${esc(sc === f.scenarios.defaut ? "votre matière" : F.nom)}</h3><p>${esc(sc.chapo)}</p>
     <ol class="story">${sc.etapes.map(e => `<li><b>${esc(e[0])}.</b> ${esc(e[1])}</li>`).join("")}</ol></section>
