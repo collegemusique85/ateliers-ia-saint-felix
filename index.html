@@ -500,12 +500,12 @@ const COMPTE_ELEVES = {gemini:"Compte Google personnel ou scolaire", chatgpt:"Au
 
 
 const ATELIERS = [
+ {n:1, c:["#2f9e8f","#5fd3c2"], demi:"matin", niv:1, titre:"Mieux demander", besoin:"Je veux de meilleures réponses dès la première demande",
+  repart:"Trois demandes de votre quotidien réécrites, dont une rédigée par l'IA après vous avoir interrogé.", pret:true},
  {n:14, code:"A", c:["#6f8597","#a9bccc"], demi:"matin", niv:0, titre:"Chercher avec des sources", besoin:"Je veux une réponse que je peux vérifier",
   repart:"Une question de votre matière, sa réponse sourcée et deux sources que vous avez contrôlées.", pret:true},
  {n:15, code:"B", c:["#5f8a8b","#9cc7c7"], demi:"matin", niv:0, titre:"Un support en dix minutes", besoin:"Je veux tirer un support de mon cours",
   repart:"Un plan de diaporama ou une fiche de synthèse tiré de votre cours, et corrigé par vous.", pret:true},
- {n:1, c:["#2f9e8f","#5fd3c2"], demi:"matin", niv:1, titre:"Mieux demander", besoin:"Je veux de meilleures réponses dès la première demande",
-  repart:"Trois demandes de votre quotidien réécrites, dont une rédigée par l'IA après vous avoir interrogé.", pret:true},
  {n:2, c:["#3f9a4f","#7fd48c"], demi:"matin", niv:1, titre:"Mon référentiel, mes cours", besoin:"Je veux que l'IA travaille à partir de mon référentiel et de mes cours",
   repart:"Un carnet alimenté par vos documents, avec un guide de révision et un quiz.", pret:true},
  {n:3, c:["#2a68b0","#79aef0"], demi:"matin", niv:2, titre:"Mon assistant de matière", besoin:"Je veux un assistant qui produit mes cas et mes sujets, conformes au référentiel",
@@ -3888,7 +3888,7 @@ function viewAccueil(){
   </div>
   <div class="ladder">${[0,1,2,3].map(i => `<div class="lv${i}"><b>${i}. ${NIVEAUX[i].nom}</b><span>${NIVEAUX[i].phrase}</span></div>`).join("")}</div>
   <div class="start"><h3>Par où commencer ?</h3><ul>
-    <li><b>Je n'utilise pas encore l'IA, ou rarement</b> : les défis <a href="#atelier-14">A</a> et <a href="#atelier-15">B</a>, puis l'<a href="#atelier-1">atelier 1</a>.</li>
+    <li><b>Je n'utilise pas encore l'IA, ou rarement</b> : l'<a href="#atelier-1">atelier 1</a>, puis les défis <a href="#atelier-14">A</a> et <a href="#atelier-15">B</a>.</li>
     <li><b>Je m'en sers de temps en temps</b> : les ateliers <a href="#atelier-1">1</a>, <a href="#atelier-2">2</a> ou <a href="#atelier-3">3</a>.</li>
     <li><b>Je m'en sers chaque semaine</b> : les ateliers <a href="#atelier-4">4</a> à <a href="#atelier-7">7</a>.</li></ul></div>
   <h3 class="sec">Matin <small>pour moi et ma préparation</small></h3>
