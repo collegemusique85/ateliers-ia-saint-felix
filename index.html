@@ -3049,6 +3049,16 @@ Ne réécris aucun exercice. Termine par la liste des numéros rouges.
      ["Vercel, offre Hobby","Oui : l'offre Hobby est gratuite, avec 100 Go de transfert et 100 déploiements par jour.","Un compte Vercel, puis déposer le fichier ou relier un dépôt.","Les conditions d'usage professionnel ou commercial de Hobby n'ont pas été confirmées : lisez les conditions d'utilisation de Vercel. L'offre Pro coûte 20 dollars par utilisateur et par mois."]],
     warn:"Cette fiche ne promet aucun hébergement dans Microsoft 365 : cela dépend de l'administrateur de l'établissement. Demandez-lui ce qui est possible avant d'y compter.",
     note:"Gratuit ne veut pas dire sans condition : lisez les limites et les usages exclus dans la page de chaque service."},
+   {place:"prompts", replie:true, titre:"Sur iPad : ouvrir l'appli sans l'héberger, avec un raccourci",
+    intro:["Constat du formateur : sur iPad, un fichier .html ouvert depuis Fichiers ne fait pas tourner l'appli. Un raccourci contourne la limite : il transforme le code en adresse que Safari ouvre directement. Rien n'est publié."],
+    items:[
+     "Dans l'app Raccourcis, créez un raccourci au nom de l'appli (par exemple « Étude du son »).",
+     "Action Texte : collez tout le code HTML de l'appli.",
+     "Action Encoder, réglée sur « avec base64 », appliquée au Texte. Réglage relevé sur un raccourci qui fonctionne : « Sauts de ligne : Tous les 76 caractères ».",
+     "Seconde action Texte : écrivez data:text/html;base64, puis insérez la variable « Codé avec Base64 », sans espace.",
+     "Action Ouvrir les URL, appliquée à ce second Texte. Lancez le raccourci : l'appli s'ouvre dans Safari. Pour l'ouvrir d'un geste : Détails du raccourci, puis « Sur l'écran d'accueil »."],
+    warn:"L'appli ainsi ouverte ne garde rien d'une ouverture à l'autre : le navigateur traite cette adresse comme une origine isolée. Pour une appli qui enregistre des réponses ou des réglages, préférez l'hébergement.",
+    note:"Un raccourci par appli : pour une nouvelle version du code, remplacez le texte de la première action. Si l'appli charge une bibliothèque en ligne, l'iPad doit être connecté."},
    {place:"apres", titre:"Ce qu'une appli publiée ne doit jamais contenir",
     items:[
      "Aucune clé d'accès, aucun jeton, aucun mot de passe dans le code. Sur un dépôt public, tout fichier est lisible par tous.",
@@ -3130,6 +3140,9 @@ Si tu n'es pas sûr d'un nom de menu, dis-le au lieu de l'inventer.`}
   payant:"Un compte payant ne change pas le principe. Claude Code, inclus dans les abonnements Pro, Max et Ultra de Claude, vise des projets de plusieurs fichiers : inutile ici, et c'est un autre budget.",
   suite:[[6,"Un agent qui agit à ma place"],[3,"Un assistant qui produit mes sujets"],[13,"Faire coder mes élèves"]],
   sources:[
+   ["Raccourcis : l'action Ouvrir les URL ouvre dans Safari le lien qu'on lui transmet (guide d'utilisation de Raccourcis, Apple).","https://support.apple.com/fr-afri/guide/shortcuts/apdaf74d75a5/2.0/ios"],
+   ["Raccourcis : ajouter un raccourci à l'écran d'accueil (Détails, puis « Sur l'écran d'accueil ») (Apple).","https://support.apple.com/fr-afri/guide/shortcuts/apd735880972/ios"],
+   ["Les adresses data: sont traitées comme des origines opaques et uniques (MDN).","https://developer.mozilla.org/fr-FR/docs/Web/HTTP/Basics_of_HTTP/Data_URLs"],
    ["GitHub Pages : choisir la source de publication et les droits requis (aide GitHub).","https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site"],
    ["GitHub Pages : limites de taille et de trafic, usages exclus (aide GitHub).","https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"],
    ["Vercel : offre Hobby et comparaison avec Pro, mise à jour le 12 novembre 2026 (documentation Vercel).","https://vercel.com/docs/plans/hobby"],
