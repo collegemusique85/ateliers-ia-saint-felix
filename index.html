@@ -61,11 +61,6 @@ button,select{font:inherit}
 .nav a[aria-current="page"] .num{color:var(--accent-ink)}
 .nav .sw{width:4px;align-self:stretch;border-radius:2px;background:var(--at-d);flex:none}
 .nav .wip{margin-left:auto;font-size:.7rem;color:var(--side-muted);white-space:nowrap}
-.timer{border-top:1px solid var(--side-line);padding-top:16px;margin-top:auto}
-.timer .t{font-family:var(--display);font-size:2.2rem;font-variant-numeric:tabular-nums}
-.timer .row{display:flex;gap:8px;margin-top:8px}
-.timer button{flex:1;padding:8px;border-radius:6px;border:1px solid var(--side-line);background:transparent;color:var(--side-ink);cursor:pointer}
-.timer button.go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
 
 main{padding:28px clamp(16px,4vw,48px) 64px;min-width:0}
 .wrap{max-width:1400px;margin-inline:auto}
@@ -187,8 +182,7 @@ details.more .prompts{padding:12px}
 @media (max-width:900px){
   .app{grid-template-columns:1fr}
   .side{position:static;height:auto;gap:14px}
-  .timer{margin-top:0}
-  .ladder{grid-template-columns:1fr}
+    .ladder{grid-template-columns:1fr}
   .mine dl{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:no-preference){ .card,.nav a{transition:background .15s,border-color .15s} }
@@ -210,13 +204,6 @@ details.more .prompts{padding:12px}
       <select id="filiere"></select>
     </div>
     <nav class="nav" id="nav" aria-label="Ateliers"></nav>
-    <div class="timer" aria-label="Minuteur d'atelier">
-      <div class="t" id="clock">55:00</div>
-      <div class="row">
-        <button class="go" id="tgo" type="button">Démarrer</button>
-        <button id="treset" type="button">Remettre à 55</button>
-      </div>
-    </div>
   </aside>
   <main><div class="wrap" id="view"></div></main>
 </div>
@@ -4330,16 +4317,6 @@ document.addEventListener("change", e => {
   const done = store.get("stf-steps-" + n, {});
   done[c.dataset.step] = c.checked; store.set("stf-steps-" + n, done);
 });
-
-/* ---------- Minuteur ---------- */
-let left = 55 * 60, tick = null;
-const show = () => { $("#clock").textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0"); };
-$("#tgo").addEventListener("click", () => {
-  if(tick){ clearInterval(tick); tick = null; $("#tgo").textContent = "Reprendre"; return; }
-  $("#tgo").textContent = "Pause";
-  tick = setInterval(() => { if(left > 0){ left--; show(); } else { clearInterval(tick); tick = null; $("#tgo").textContent = "Démarrer"; } }, 1000);
-});
-$("#treset").addEventListener("click", () => { clearInterval(tick); tick = null; left = 55 * 60; show(); $("#tgo").textContent = "Démarrer"; });
 
 window.addEventListener("hashchange", route);
 route();
