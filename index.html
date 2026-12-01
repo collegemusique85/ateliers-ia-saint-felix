@@ -506,6 +506,8 @@ const ATELIERS = [
   repart:"Une question de votre matière, sa réponse sourcée et deux sources que vous avez contrôlées.", pret:true},
  {n:15, code:"B", c:["#5f8a8b","#9cc7c7"], demi:"matin", niv:0, titre:"Un support en dix minutes", besoin:"Je veux tirer un support de mon cours",
   repart:"Un plan de diaporama ou une fiche de synthèse tiré de votre cours, et corrigé par vous.", pret:true},
+ {n:16, code:"C", c:["#5b8a9c","#a3cbdb"], demi:"matin", niv:0, titre:"Personnaliser son IA", besoin:"Je veux que mon IA me connaisse sans tout répéter",
+  repart:"Un profil de 1 500 caractères au plus, enregistré dans votre IA, et une même demande comparée avant et après.", pret:true},
  {n:2, c:["#3f9a4f","#7fd48c"], demi:"matin", niv:1, titre:"Mon référentiel, mes cours", besoin:"Je veux que l'IA travaille à partir de mon référentiel et de mes cours",
   repart:"Un carnet alimenté par vos documents, avec un guide de révision et un quiz.", pret:true},
  {n:3, c:["#2a68b0","#79aef0"], demi:"matin", niv:2, titre:"Mon assistant de matière", besoin:"Je veux un assistant qui produit mes cas et mes sujets, conformes au référentiel",
@@ -1796,6 +1798,146 @@ const EXEMPLES = {
 };
 
 
+/* ---------- Défi C, niveau 0 « Premiers pas » : Personnaliser son IA (1er décembre 2026) ---------- */
+const p16 = (g, extra) => ({gratuit:g, payant:{...g, ...(extra||{})}});
+const IA16 = {
+ copilot:p16({
+   cree:"Vos instructions, dans « Personnaliser Copilot ».",
+   savoir:"Disponible avec le compte Microsoft 365 de l'établissement, avec ou sans licence Copilot (Microsoft Learn). Si l'administrateur a coupé la personnalisation, les réglages s'affichent mais ne s'activent pas. Aucune limite de caractères n'est publiée. Selon Microsoft, la fonction est en préversion.",
+   reglage:"Ouvrez Copilot Chat avec le compte de l'établissement. En haut à droite, cliquez sur « … », puis sur « Paramètres », puis sur l'onglet « Personnalisation ». Repérez « Personnaliser Copilot » et cliquez sur « Gérer ».",
+   coller:"Collez votre profil dans la zone de texte, puis cliquez sur « Enregistrer la personnalisation ».",
+   retient:"Trois réglages, chacun avec son commutateur : « Personnaliser Copilot » (vos instructions), « Mémoires enregistrées » (les faits que vous partagez, que Copilot mémorise) et « Historique des conversations » (vos conversations passées servent à personnaliser). Les mémoires sont conservées dans votre boîte aux lettres Exchange, dans un dossier caché.",
+   couper:"Même onglet « Personnalisation » : chaque commutateur coupe le réglage correspondant. Pour voir ou supprimer les mémoires, cliquez sur « Gérer » à côté de « Mémoires enregistrées ». Selon Microsoft, couper un réglage n'efface pas ce qui est déjà enregistré : supprimez-le dans « Gérer ».",
+   secours:"Si les commutateurs ne s'activent pas, l'administrateur a coupé la « Personnalisation améliorée » : collez votre profil en premier message de chaque conversation."
+ }, {savoir:"Mêmes réglages qu'avec Copilot Chat sans licence : la mémoire et les instructions existent avec ou sans licence Microsoft 365 Copilot (Microsoft Learn). Aucune limite de caractères n'est publiée."}),
+ claude:p16({
+   cree:"Vos « Instructions pour Claude », valables pour toutes vos conversations.",
+   savoir:"Relevé à l'écran sur un compte Claude Max. L'aide de Claude ne donne ni limite de caractères ni disponibilité en offre gratuite : gardez 1 500 caractères et, si le champ manque sur votre compte, utilisez le repli ci-dessous. Selon l'aide, la mémoire est activée par défaut en gratuit.",
+   reglage:"Cliquez sur vos initiales, en bas à gauche, puis sur « Paramètres », puis sur « Compte ». Repérez « Instructions pour Claude ». Dans une disposition plus récente, décrite dans l'aide, c'est « Paramètres », « Votre Claude », « Instructions ».",
+   coller:"Collez votre profil dans le champ « Instructions pour Claude », puis enregistrez.",
+   retient:"Les instructions s'appliquent à toutes vos conversations. La mémoire se règle dans « Paramètres », « Capacités », section « Mémoire » : « Rechercher et utiliser les conversations », « Générer la mémoire à partir des conversations » et « Inclure les sujets sensibles dans la mémoire ». Selon l'aide, les sujets sensibles ne sont pas retenus par défaut.",
+   couper:"Dans « Paramètres », « Capacités », section « Mémoire » : désactivez « Générer la mémoire à partir des conversations » (et « Rechercher et utiliser les conversations »). « Exporter la mémoire » télécharge ce que Claude a retenu. Selon l'aide, on peut aussi demander à Claude d'oublier une information, et un chat incognito (icône fantôme, en haut à droite) n'utilise ni n'alimente la mémoire.",
+   secours:"Si vous ne trouvez pas le champ « Instructions pour Claude », collez votre profil en premier message de chaque conversation."
+ }, {savoir:"Même réglage qu'en gratuit, relevé sur un compte Claude Max. La recherche dans les chats passés, réservée aux offres payantes selon l'aide, s'ajoute à la mémoire."}),
+ chatgpt:p16({
+   cree:"Vos « Instructions personnalisées », valables pour toutes vos conversations.",
+   savoir:"Relevé à l'écran sur un compte gratuit. Selon l'aide, 1 500 caractères au plus en gratuit (offres Free et Go), 5 000 avec Plus : c'est la limite qui fixe celle du profil. Sous le grand champ, trois champs facultatifs : « Alias », « Profession » et « Plus d'informations sur vous ».",
+   reglage:"Ouvrez « Paramètres », puis « Personnalisation ». Descendez jusqu'à « Instructions personnalisées » et cliquez sur « Modifier ».",
+   coller:"Collez votre profil dans le grand champ de la fenêtre « Instructions personnalisées de ChatGPT », puis cliquez sur « Enregistrer ».",
+   retient:"Les instructions s'appliquent à toutes vos conversations. En plus, « Activer la mémoire » laisse ChatGPT personnaliser ses réponses à partir de vos chats, fichiers et applications connectées ; la mémoire peut contenir des informations sensibles que vous fournissez. Le « Résumé de la mémoire » montre ce que ChatGPT a appris sur vous.",
+   couper:"Même page « Personnalisation » : désactivez « Activer la mémoire ». Pour consulter ou supprimer des éléments, cliquez sur « Gérer » dans « Résumé de la mémoire ». Les instructions se modifient ou se vident avec « Modifier ». Selon l'aide, on peut aussi demander à ChatGPT d'oublier une information.",
+   secours:"Si vous ne trouvez pas « Instructions personnalisées », collez votre profil en premier message de chaque conversation."
+ }, {savoir:"5 000 caractères au plus avec Plus, contre 1 500 en gratuit (aide OpenAI). Le profil de ce défi tient dans la limite gratuite."}),
+ gemini:p16({
+   cree:"Vos « instructions pour Gemini », dans « Contexte personnel ».",
+   savoir:"Relevé à l'écran sur un compte Google personnel gratuit. Selon l'aide de Google, ajouter des instructions n'est soumis à aucune condition d'offre ; elle ne dit pas si c'est le cas sur un compte scolaire, ni quelle est la limite de caractères. La mémoire n'est pas disponible sur un compte scolaire ou supervisé.",
+   reglage:"Sur gemini.google.com, ouvrez le menu à gauche, puis l'engrenage en bas de la barre latérale, puis « Contexte personnel » (rubrique « Préférences »). Repérez « Vos instructions pour Gemini ».",
+   coller:"Cliquez sur « Ajouter », collez votre profil, puis validez (« Envoyer », selon l'aide de Google).",
+   retient:"Les instructions s'appliquent à toutes vos discussions. La même page propose « Mémoire » : Gemini apprend de vos anciennes discussions pour mieux vous comprendre. Les infos que vous lui demandez d'enregistrer s'affichent aussi sur cette page.",
+   couper:"Instructions : retrouvez l'instruction dans la liste, appuyez sur « Plus », puis « Modifier » ou « Supprimer » (aide de Google). Mémoire : réglage « Mémoire » de la page « Contexte personnel ». Discussions passées : « Activité », dans la barre latérale ; Google indique qu'on peut les gérer et les supprimer à tout moment.",
+   secours:"Si « Contexte personnel » n'apparaît pas (compte scolaire, par exemple), collez votre profil en premier message de chaque discussion."
+ }, {savoir:"Mêmes instructions qu'en gratuit. Selon l'aide de Google, la mémorisation d'informations est réservée aux États-Unis, avec un forfait Google AI et un compte personnel."}),
+ vibe:p16({
+   cree:"Vos « Instructions », valables pour toutes les nouvelles tâches.",
+   savoir:"Relevé à l'écran sur un compte gratuit. La fenêtre propose une « Tonalité » (Par défaut, Professionnel, Empathique, Direct, Poli, Décontracté, Jeune, Réfléchi, Humoristique) et un champ « Instructions supplémentaires ». L'aide ne donne aucune limite, mais conseille de les garder courtes et ciblées. Elles s'appliquent aux nouvelles tâches, pas à celles déjà commencées.",
+   reglage:"Sur chat.mistral.ai, dans la barre latérale, cliquez sur « Contexte », puis sur « Instructions ».",
+   coller:"Choisissez une « Tonalité » si vous le souhaitez, collez votre profil dans « Instructions supplémentaires », puis cliquez sur « Enregistrer ».",
+   retient:"Les instructions s'appliquent à toutes les nouvelles tâches. « Apprentissages » (dans « Contexte », encore en aperçu) enregistre et organise automatiquement les informations clés de vos conversations. Selon Mistral, il ne garde pas les données sensibles (opinions politiques, croyances religieuses, santé).",
+   couper:"Page « Apprentissages » (« Contexte », puis « Apprentissages »), menu « … » en haut à droite : le commutateur « Apprentissages » le désactive, « Supprimer tous les apprentissages » efface tout. Selon l'aide de Mistral, désactiver ne supprime pas l'existant, et la suppression totale est irréversible. On peut aussi demander à Vibe d'oublier un fait précis.",
+   secours:"Si « Instructions » n'apparaît pas, collez votre profil en premier message de chaque conversation."
+ }),
+ assistant:{gratuit:{
+   cree:"Rien à régler : pas de réglage de personnalisation.",
+   savoir:"Réservé aux enseignants. Relevé à l'écran : les « Réglages » ne contiennent que « Général » (apparence, analyse de conversation) et « Connecteurs » : ni instructions personnalisées ni mémoire. Un projet peut porter des instructions (atelier 3), mais seulement pour ses propres conversations.",
+   reglage:"Aucun réglage de personnalisation dans « Réglages ».",
+   coller:"Collez votre profil en premier message de la conversation, avant votre demande.",
+   retient:"Rien n'est enregistré par un réglage : seul ce que vous collez dans la conversation compte.",
+   couper:"Supprimez la conversation, ou ouvrez-en une neuve sans coller le profil.",
+   secours:"Votre profil reste un texte que vous collez : gardez-le dans un fichier."}}
+};
+const SCEN16 = {
+ "bts-ci": S("Une enseignante de BTS Commerce international en a assez de répéter à l'IA qu'elle enseigne en BTS et que ses cas ont des annexes et un barème par compétences. Elle règle son IA une fois.", [
+  ["Le profil", "Prompt A. L'IA l'interroge : sa section, le niveau de ses étudiants, des cas avec annexes, un corrigé détaillé et un barème par compétences, le ton voulu."],
+  ["La demande test", "Prompt C, avant : un mini-cas sur un contrat à l'export. Elle garde la réponse."],
+  ["Le réglage", "Elle colle le profil dans les réglages de son IA, avec une règle de plus : ne jamais inventer un tarif ni un taux de change, le lui demander."],
+  ["La comparaison", "Prompt C, après, dans une conversation neuve. Elle compare le format, le niveau et les chiffres : aucun chiffre ne doit être inventé."]]),
+ "bts-eco": S("Un professeur d'économie-gestion en BTS veut que son IA pense « cas d'entreprise avec documents et questions » sans qu'il le redise à chaque demande.", [
+  ["Le profil", "Prompt B. Il remplit le gabarit : sa section, le niveau des étudiants, des cas avec documents, questions, corrigé et barème."],
+  ["La demande test", "Prompt C, avant : un cas sur le diagnostic d'une PME qui veut se développer."],
+  ["Le réglage", "Il colle le profil, avec une règle : les chiffres des documents sont fictifs et annoncés comme tels."],
+  ["La comparaison", "Prompt C, après. Il vérifie que les documents et le barème sont là sans qu'il les ait demandés."]]),
+ "stmg": S("Une enseignante de STMG passe du temps à rappeler le niveau de ses élèves et la forme de ses cas d'organisation. Elle l'écrit une fois pour toutes.", [
+  ["Le profil", "Prompt A. L'IA l'interroge : la série, la classe, des cas d'organisation avec documents et questions progressives."],
+  ["La demande test", "Prompt C, avant : un cas sur une organisation qui digitalise sa relation client."],
+  ["Le réglage", "Elle colle le profil, avec une règle : un vocabulaire accessible à des élèves de lycée, sans jargon d'école de commerce."],
+  ["La comparaison", "Prompt C, après. Elle compare le niveau de langue et la progression des questions."]]),
+ "sti2d": S("Un enseignant de STI2D veut que son IA donne toujours les unités et les ordres de grandeur, sans qu'il ait à le demander.", [
+  ["Le profil", "Prompt A. L'IA l'interroge : sa spécialité, la classe, des études de cas techniques avec documents ressources et éléments de correction."],
+  ["La demande test", "Prompt C, avant : une étude sur l'amélioration énergétique d'un équipement du lycée."],
+  ["Le réglage", "Il colle le profil, avec une règle : toujours donner les unités et signaler un ordre de grandeur douteux."],
+  ["La comparaison", "Prompt C, après. Il contrôle lui-même les unités et les ordres de grandeur : la règle aide, elle ne garantit rien."]]),
+ "stl": S("Un enseignant de STL veut des trames de compte rendu de TP dans le format de son laboratoire, sans le redécrire à chaque fois.", [
+  ["Le profil", "Prompt B. Il remplit le gabarit : la série, la classe, des exercices contextualisés et des trames de compte rendu avec corrigé."],
+  ["La demande test", "Prompt C, avant : un contrôle qualité en laboratoire."],
+  ["Le réglage", "Il colle le profil, avec une règle : signaler toute manipulation qui demande une précaution particulière."],
+  ["La comparaison", "Prompt C, après. Il relit les précautions et les valeurs numériques avec son protocole sous les yeux."]]),
+ "ciel": S("Un enseignant de bac pro CIEL veut que son IA propose des situations de dépannage avec cahier des charges, sans commande risquée non annoncée.", [
+  ["Le profil", "Prompt A. L'IA l'interroge : la classe, des situations de dépannage et de configuration avec cahier des charges, questions et corrigé."],
+  ["La demande test", "Prompt C, avant : un réseau local d'entreprise dont un poste ne communique plus."],
+  ["Le réglage", "Il colle le profil, avec une règle : annoncer toute commande qui efface, coupe ou redémarre quelque chose."],
+  ["La comparaison", "Prompt C, après. Il compare le cahier des charges et vérifie que les commandes annoncées sont bien signalées."]]),
+ "bts-ciel": S("Une enseignante de BTS CIEL option Informatique et réseaux veut des situations d'intervention avec des adresses fictives, sans le préciser à chaque demande.", [
+  ["Le profil", "Prompt B. Elle remplit le gabarit : l'option, le niveau, des situations d'intervention avec cahier des charges, questions et corrigé."],
+  ["La demande test", "Prompt C, avant : l'ajout d'un réseau virtuel pour isoler les postes d'un service."],
+  ["Le réglage", "Elle colle le profil, avec une règle : adresses, noms de machines et d'entreprises toujours fictifs."],
+  ["La comparaison", "Prompt C, après. Elle teste la configuration proposée sur son plateau avant de la donner."]]),
+ "mcv": S("Une enseignante de bac pro Métiers du commerce et de la vente veut des situations de vente avec fiche client et grille d'observation, dans le ton de ses élèves.", [
+  ["Le profil", "Prompt A. L'IA l'interroge : la classe, des situations professionnelles avec fiche client, consignes et grille d'observation, un ton simple."],
+  ["La demande test", "Prompt C, avant : un client hésitant entre deux produits."],
+  ["Le réglage", "Elle colle le profil, avec une règle : clients et entreprises toujours fictifs."],
+  ["La comparaison", "Prompt C, après. Elle compare le ton, la clarté des consignes et la grille."]]),
+ "log": S("Un enseignant de bac pro Logistique ou AGOrA veut des situations avec documents d'entreprise inventés, jamais copiés d'un vrai dossier.", [
+  ["Le profil", "Prompt B. Il remplit le gabarit : la classe, des situations avec documents d'entreprise, consignes et grille d'évaluation."],
+  ["La demande test", "Prompt C, avant : une réception de marchandises avec un écart sur le bon de livraison."],
+  ["Le réglage", "Il colle le profil, avec une règle : documents et noms d'entreprises fictifs."],
+  ["La comparaison", "Prompt C, après. Il vérifie que les écarts du bon de livraison se retrouvent bien dans le corrigé."]]),
+ "lv": S("Un enseignant d'espagnol veut que son IA lui réponde dans la langue et au niveau de sa classe, sans le rappeler à chaque demande.", [
+  ["Le profil", "Prompt A. L'IA l'interroge : la langue, la classe, des activités de compréhension et d'expression avec aides graduées, une seule variété de langue."],
+  ["La demande test", "Prompt C, avant : une activité à partir d'un document. Elle garde la réponse."],
+  ["Le réglage", "Il colle le profil, avec une règle : consignes dans la langue cible, au niveau de la classe, sans mot hors de portée."],
+  ["La comparaison", "Prompt C, après. Il relit la langue et le niveau : une variété qu'il n'enseigne pas peut s'être glissée."]]),
+ "maths": S("Une enseignante de mathématiques veut des exercices avec corrigé détaillé et une rédaction conforme aux notations de sa classe, sans le redire chaque fois.", [
+  ["Le profil", "Prompt A. L'IA l'interroge : la classe, des exercices progressifs avec corrigé détaillé et barème, des automatismes."],
+  ["La demande test", "Prompt C, avant : une série d'automatismes. Elle garde la réponse."],
+  ["Le réglage", "Elle colle le profil, avec une règle : chaque calcul présenté étape par étape, pour qu'elle puisse le vérifier."],
+  ["La comparaison", "Prompt C, après. Elle refait chaque calcul : le profil règle la forme, pas la justesse."]]),
+ "gestion": S("Une enseignante de gestion veut des dossiers chiffrés dont chaque total est détaillé, pour pouvoir les vérifier.", [
+  ["Le profil", "Prompt B. Elle remplit le gabarit : la section, le niveau, des dossiers avec documents chiffrés, questions progressives, corrigé et barème."],
+  ["La demande test", "Prompt C, avant : l'analyse des coûts d'une petite entreprise de la région."],
+  ["Le réglage", "Elle colle le profil, avec une règle : montants fictifs et annoncés comme tels, chaque total détaillé."],
+  ["La comparaison", "Prompt C, après. Elle refait les totaux du corrigé."]]),
+ "melec": S("Un enseignant de bac pro MELEC veut qu'aucune consigne de sécurité ne soit jamais reformulée par l'IA.", [
+  ["Le profil", "Prompt A. L'IA l'interroge : la classe, des situations d'intervention avec dossier technique, consignes, questions et éléments de correction."],
+  ["La demande test", "Prompt C, avant : la mise en service d'un éclairage commandé dans un local tertiaire."],
+  ["Le réglage", "Il colle le profil, avec une règle : une consigne de sécurité est reprise mot pour mot de son document, ou demandée."],
+  ["La comparaison", "Prompt C, après. Il relit chaque consigne de sécurité mot pour mot : une consigne reformulée peut devenir fausse."]]),
+ "gt": S("Un enseignant de la voie générale veut que son IA connaisse sa matière, sa classe et le format de ses sujets.", [
+  ["Le profil", "Prompt A ou B : sa matière, sa classe, ses sujets d'entraînement avec corrigé et barème."],
+  ["La demande test", "Prompt C, avant : un sujet sur un chapitre de son programme."],
+  ["Le réglage", "Il colle le profil, avec une règle : signaler ce dont l'IA n'est pas sûre au lieu de l'inventer."],
+  ["La comparaison", "Prompt C, après. Il compare le niveau, le format et les points signalés."]]),
+ "resp": S("Un responsable de filière rédige beaucoup de comptes rendus et de courriers. Il règle son IA une fois : sa fonction, le modèle de l'établissement, le ton.", [
+  ["Le profil", "Prompt B. Il remplit le gabarit : sa fonction, ses types de documents, le ton, le modèle de l'établissement."],
+  ["La demande test", "Prompt C, avant : le compte rendu d'une réunion de préparation des périodes en entreprise, à partir de notes sans noms."],
+  ["Le réglage", "Il colle le profil, avec une règle : jamais de nom d'élève ni de collègue dans une demande."],
+  ["La comparaison", "Prompt C, après. Il compare la structure, le ton et le respect du modèle."]]),
+ "defaut": S("Un enseignant veut que son IA le connaisse sans qu'il se répète. Quatre gestes, une fois pour toutes.", [
+  ["Le profil", "Prompt A ou B : qui il est, ce qu'il enseigne, à quel niveau, le ton et le format voulus."],
+  ["La demande test", "Prompt C, avant : une demande qu'il fait souvent. Il garde la réponse."],
+  ["Le réglage", "Il colle le profil dans les réglages de son IA ; à défaut, au début de chaque conversation."],
+  ["La comparaison", "Prompt C, après, dans une conversation neuve. Ce qui manque encore, il l'ajoute au profil."]])
+};
+
 /* ---------- Fiche complète de l'atelier 3 (modèle des autres) ---------- */
 const FICHES = {
 
@@ -2087,6 +2229,96 @@ Garde mon vocabulaire. N'ajoute rien qui ne soit pas dans le cours.
    "Idée de départ : l'atelier Gamma de la formation Sophiae de Bruno Terrasson (journée 1).",
    "Gemini, menu + « Importer des fichiers » : relevé du 29 novembre 2026.",
    "Défi essayé à l'écran le 30 novembre 2026 (ChatGPT, Gamma). Les résultats varient : refaites l'essai avant la séance."
+  ]
+},
+
+16:{
+  duree:"25 min",
+  releve:"1er décembre 2026",
+  labelCree:"Ce que vous réglez",
+  palierIntro:"Le premier palier donne déjà un profil utilisable ; le deuxième le rend permanent.",
+  idee:[
+   "Sans réglage, l'IA vous redécouvre à chaque conversation : vous répétez votre matière, votre niveau, votre façon de travailler. Un profil enregistré une fois évite ces rappels.",
+   "Rien à installer : une conversation, puis un réglage de votre IA. Son nom change d'un éditeur à l'autre (instructions personnalisées, instructions, mémoire) ; le contenu du profil est le même."
+  ],
+  ingredients:[
+   ["Qui vous êtes","Votre fonction, votre matière, votre niveau."],
+   ["Ce que vous demandez","Les demandes que vous répétez le plus."],
+   ["Le ton et le format","Tutoiement ou vouvoiement, listes ou texte, longueur."],
+   ["Un contrôle","La même demande, avant et après le profil."]
+  ],
+  mine:{
+   viser:"Un profil qui dit à l'IA ce que vous enseignez et ce que vous lui demandez le plus souvent : {livrable}.",
+   fournirLabel:"À préparer",
+   fournir:"Rien à écrire à l'avance : l'IA vous interroge. Pensez à ce que vous lui demandez le plus souvent.",
+   vigilance:"Un profil trop long ou trop précis encombre chaque conversation. Aucun nom d'élève, aucune donnée personnelle."},
+  ia:IA16,
+  paliers:[
+   {t:"Palier 1 · J'écris mon profil", d:"10 min", steps:[
+     "Ouvrez votre IA. {ouvrir}",
+     "Envoyez le prompt A (l'IA vous interroge) ou remplissez le gabarit B. Avec le prompt A, répondez à une question à la fois, en réponses courtes et vraies.",
+     "Relisez le profil : 1 500 caractères au plus, aucun nom d'élève, aucune donnée personnelle. Copiez-le.",
+     "Avant de le coller, envoyez la demande test (prompt C) et gardez la réponse : c'est l'« avant »."]},
+   {t:"Palier 2 · Je le colle dans les réglages de mon IA", d:"10 min", steps:[
+     "Ouvrez le réglage. {reglage}",
+     "{coller}",
+     "Ce que cette IA retient. {retient}",
+     "Pour couper ou effacer. {couper}",
+     "Si ce réglage manque. {secours}"]},
+   {t:"Palier 3 · Je vérifie", d:"5 min", steps:[
+     "Ouvrez une conversation neuve et renvoyez exactement la même demande (prompt C) : c'est l'« après ».",
+     "Comparez avec l'« avant » : le ton, le niveau, le format, le vocabulaire de votre matière. Ce qui manque encore, ajoutez-le au profil.",
+     "Notez dans votre agenda de relire le profil (prompt D) de temps en temps."]}
+  ],
+  voies:[
+   {k:"A", t:"L'IA vous interroge", s:"Cinq questions au plus, puis le profil rédigé.",
+    x:`Contexte : {contexte}. Je veux régler mon IA une fois pour toutes, pour qu'elle me connaisse sans que je me répète.
+
+Interroge-moi pour écrire mon profil. Pose une seule question à la fois, cinq au plus, et attends ma réponse avant de poser la suivante. Dans l'ordre : qui je suis et ce que j'enseigne ; le niveau et le public de mes classes ; ce que je te demande le plus souvent (par exemple : {livrable}) ; le ton et la langue que je veux ; le format de tes réponses.
+
+Ensuite, rédige mon profil à la première personne, en 1 500 caractères au plus, espaces compris, prêt à coller dans les réglages d'une IA. N'y mets aucun nom d'élève ni aucune donnée personnelle. Indique le nombre de caractères à la fin.`},
+   {k:"B", t:"Vous remplissez un gabarit", s:"Pour aller vite, sans entretien. Remplacez les crochets, gardez 1 500 caractères au plus.",
+    x:`Qui je suis : {contexte}. [Fonction, ancienneté si utile.]
+Mes classes : [niveau, effectif approximatif, particularités utiles à l'IA].
+Ce que je te demande le plus souvent : {livrable} ; [autres demandes].
+Ton souhaité : [vouvoiement ou tutoiement, direct, bienveillant…]. Langue : [français].
+Format des réponses : [titres, listes ou texte suivi ; longueur habituelle].
+Règles : [par exemple : ne jamais inventer une source ni un chiffre ; me signaler ce dont tu n'es pas sûr].
+Je ne te donne jamais de nom d'élève ni de donnée personnelle.`}
+  ],
+  ensuite:[
+   {k:"C", t:"La demande test, avant puis après", s:"À envoyer deux fois, mot pour mot : avant, puis après avoir collé le profil.",
+    x:`Prépare-moi {livrable}. Thème : {theme}.`}
+  ],
+  controle:[
+   {k:"D", t:"Relire mon profil", s:"De temps en temps, et à chaque changement de classe.",
+    x:`Relis le profil ci-dessous. Signale : ce qui est périmé ou trop vague, tout nom d'élève ou donnée personnelle, et ce qui dépasse 1 500 caractères. Propose ensuite une version corrigée, sans ajouter ce que je n'ai pas dit.
+
+[Collez votre profil]`}
+  ],
+  titres:{voies:"Le profil : deux voies, au choix", ensuite:"La demande test", controle:"Pour le relire plus tard", resume:"Relire mon profil (D)"},
+  scenarios:SCEN16,
+  astuces:[
+   "Un bon profil est court : qui vous êtes, à quel niveau, ce que vous demandez le plus, le ton et le format.",
+   "Ce qui change d'une demande à l'autre n'a pas sa place dans le profil : mettez-le dans le prompt du jour.",
+   "Le profil s'applique à toutes vos conversations, y compris celles qui n'ont rien à voir avec votre métier : relisez-le de temps en temps.",
+   "Une règle écrite dans le profil aide, elle ne garantit rien : contrôlez toujours le résultat."
+  ],
+  donnees:"Aucun nom d'élève, aucune note, aucune situation individuelle dans le profil, ni adresse, ni numéro de téléphone, ni mot de passe. Le profil s'applique à toutes vos conversations : relisez-le de temps en temps. Pour une conversation sans mémoire, Claude propose un chat incognito (icône fantôme).",
+  payant:"Le gratuit suffit. ChatGPT passe de 1 500 à 5 000 caractères avec Plus ; le profil de ce défi tient dans la limite gratuite.",
+  suite:[[1,"Mieux demander"],[2,"Faire répondre l'IA depuis vos documents"],[3,"Un assistant qui produit vos supports"]],
+  sources:[
+   ["Copilot : instructions personnalisées (Microsoft, mise à jour du 18 novembre 2026).","https://support.microsoft.com/en-us/microsoft-365-copilot/customize-how-microsoft-365-copilot-responds-to-you"],
+   ["Copilot : gérer la mémoire (Microsoft, mise à jour du 19 novembre 2026).","https://support.microsoft.com/en-US/Microsoft-365-Copilot/manage-copilot-memory-in-microsoft-365-copilot"],
+   ["Copilot : personnalisation et mémoire, administrateur et stockage (Microsoft Learn, 5 novembre 2026).","https://learn.microsoft.com/fr-fr/copilot/microsoft-365/copilot-personalization-memory"],
+   ["Claude : fonctions de personnalisation (centre d'aide, 23 octobre 2026).","https://support.claude.com/fr/articles/10185728"],
+   ["Claude : mémoire et recherche dans les chats (centre d'aide).","https://support.claude.com/fr/articles/11817273"],
+   ["ChatGPT : instructions personnalisées (aide OpenAI).","https://help.openai.com/fr-fr/articles/8096356-instructions-personnalis%C3%A9es-de-chatgpt"],
+   ["ChatGPT : la mémoire (aide OpenAI).","https://help.openai.com/fr-ca/articles/8983136-what-is-memory"],
+   ["Gemini : personnaliser les réponses avec vos instructions (aide Google).","https://support.google.com/gemini/answer/16598625?hl=fr"],
+   ["Vibe : instructions personnalisées (documentation Mistral).","https://docs.mistral.ai/vibe/work/custom-instructions"],
+   ["Vibe : Base de connaissances (documentation Mistral).","https://docs.mistral.ai/vibe/work/knowledge"],
+   "Libellés relevés dans l'aide des éditeurs puis vérifiés à l'écran le 1er décembre 2026 ; leurs menus changent souvent : fiez-vous à l'écran."
   ]
 },
 
@@ -3888,7 +4120,7 @@ function viewAccueil(){
   </div>
   <div class="ladder">${[0,1,2,3].map(i => `<div class="lv${i}"><b>${i}. ${NIVEAUX[i].nom}</b><span>${NIVEAUX[i].phrase}</span></div>`).join("")}</div>
   <div class="start"><h3>Par où commencer ?</h3><ul>
-    <li><b>Je n'utilise pas encore l'IA, ou rarement</b> : l'<a href="#atelier-1">atelier 1</a>, puis les défis <a href="#atelier-14">A</a> et <a href="#atelier-15">B</a>.</li>
+    <li><b>Je n'utilise pas encore l'IA, ou rarement</b> : l'<a href="#atelier-1">atelier 1</a>, puis les défis <a href="#atelier-14">A</a>, <a href="#atelier-15">B</a> et <a href="#atelier-16">C</a>.</li>
     <li><b>Je m'en sers de temps en temps</b> : les ateliers <a href="#atelier-1">1</a>, <a href="#atelier-2">2</a> ou <a href="#atelier-3">3</a>.</li>
     <li><b>Je m'en sers chaque semaine</b> : les ateliers <a href="#atelier-4">4</a> à <a href="#atelier-7">7</a>.</li></ul></div>
   <h3 class="sec">Matin <small>pour moi et ma préparation</small></h3>
