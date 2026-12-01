@@ -462,6 +462,12 @@ IAS.lumo = {nom:"Lumo (Proton)", pour:"eleve", offres:{
     fichiers:"Collez l'extrait de cours dans la conversation.",
     aPlus:"Ces instructions seront collées en premier message d'une conversation."}
 }};
+/* Perplexity : seulement dans les fiches listées dans « fiches » (défi A). */
+IAS.perplexity = {nom:"Perplexity", pour:"prof", fiches:[14], offres:{
+  gratuit:{label:"Gratuit, sans compte sur le web", compte:"Aucun compte nécessaire sur le web",
+    cree:"Une recherche. Rien à créer.",
+    savoir:"Moteur de réponse qui cite ses sources à chaque réponse."}
+}};
 /* Textes communs aux fiches d'activité élève : ouvrir l'IA, activer un mode d'étude, ce qu'il faut savoir côté élèves. */
 const AJOUT_ELEVES = {
   copilot:{
@@ -1947,6 +1953,8 @@ const FICHES = {
 
 /* ---------- Défis A et B, niveau 0 « Premiers pas » (30 novembre 2026) ---------- */
 14:{
+  miseEnAvant:{ia:"perplexity", badge:"Spécialiste des sources",
+    texte:"Pour ce défi, essayez aussi Perplexity : un moteur de réponse qui cite ses sources à chaque réponse, gratuit et utilisable sans compte sur le web."},
   duree:"25 min",
   releve:"30 novembre 2026",
   exemples:EXEMPLES.e14,
@@ -1992,6 +2000,9 @@ const FICHES = {
       savoir:"La recherche web est disponible en gratuit, avec une limite par jour. Une ligne « Recherché sur le web » apparaît au-dessus de la réponse, les liens portent le logo du site, et le bouton « Sources » sous la réponse les regroupe."},
     payant:{cree:"Un chat. Rien à créer.",
       savoir:"Une ligne « Recherché sur le web » apparaît au-dessus de la réponse, les liens portent le logo du site, et le bouton « Sources » sous la réponse les regroupe. Jusqu'à cinq fois plus de recherches web qu'en gratuit."}},
+   perplexity:{
+    gratuit:{cree:"Une recherche. Rien à créer.",
+      savoir:"Sur le web, sans compte (relevé le 1er décembre 2026). Le mode « Recherche » est actif par défaut. Dans le texte, une pastille porte le nom du site cité ; sous la réponse, le bouton « 9 sources » (le nombre varie) les liste ; en haut, l'onglet « Liens » montre toutes les pages consultées. Pour vos élèves : 13 ans au moins, avec l'accord des parents avant 18 ans (conditions de Perplexity)."}},
    assistant:{
     gratuit:{cree:"Une conversation. Rien à créer.",
       savoir:"Réservé aux enseignants. Le bouton + permet de rechercher sur le web (relevé le 29 novembre)."}}
@@ -2006,7 +2017,7 @@ const FICHES = {
      "Envoyez le prompt C : l'IA range ses propres affirmations et dit si les sources les confirment. Ce tableau est un guide, pas un contrôle : elle peut se tromper en se relisant.",
      "Notez une chose juste et une chose douteuse."]},
    {t:"Palier 3 · Je compare", d:"5 min", steps:[
-     "Posez la même question à une autre IA, ou à Perplexity, un moteur spécialisé dans la réponse sourcée.",
+     "Posez la même question à une autre IA, ou à [Perplexity](https://www.perplexity.ai), un moteur spécialisé dans la réponse sourcée.",
      "Les deux citent-elles les mêmes sources ? Laquelle donne la plus fiable ?",
      "Facultatif : le prompt D, une question piège, pour voir si l'IA ose dire « votre question est fausse »."]}
   ],
@@ -2080,6 +2091,7 @@ Cherche sur le web. Avant de répondre, dis-moi si ma question elle-même est ju
   payant:"Le gratuit suffit pour ce défi.",
   suite:[[1,"Mieux demander"],[2,"Faire répondre l'IA depuis vos documents"],[8,"Prendre l'IA en défaut avec vos élèves"]],
   sources:[
+   ["Perplexity : chaque réponse inclut des citations numérotées vers les sources d'origine (centre d'aide Perplexity).","https://www.perplexity.ai/help-center/fr/articles/10352895-comment-fonctionne-perplexity"],
    ["Recherche web dans Copilot Chat : réglage de l'administrateur et option de contenu web (Microsoft Learn).","https://learn.microsoft.com/copilot/plan/manage-public-web-access"],
    ["Recherche web avec ChatGPT, disponible en gratuit et sans compte (aide OpenAI).","https://help.openai.com/fr-fr/articles/9237897"],
    ["Sources et revérification des réponses de Gemini (aide Gemini).","https://support.google.com/gemini/answer/14143489"],
@@ -4151,7 +4163,7 @@ function viewAtelier(a){
 
   curFiche = f;
   /* L'Assistant partout ; Duck.ai et Lumo seulement sur les fiches d'activité élève. */
-  const dispo = Object.entries(IAS).filter(([k, v]) => v.pour !== "eleve" || f.eleve);
+  const dispo = Object.entries(IAS).filter(([k, v]) => (!v.fiches || v.fiches.includes(a.n)) && (v.pour !== "eleve" || f.eleve));
   if(!dispo.some(([k]) => k === ia)) ia = "copilot";
   const O = OFF(), I = IAS[ia];
   const T = f.titres || {};
