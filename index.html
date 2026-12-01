@@ -68,7 +68,7 @@ button,select{font:inherit}
 .timer button.go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
 
 main{padding:28px clamp(16px,4vw,48px) 64px;min-width:0}
-.wrap{max-width:980px}
+.wrap{max-width:1400px;margin-inline:auto}
 .eyebrow{font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .hero h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:6px 0 12px}
 .hero p{max-width:65ch;margin:0;color:var(--muted)}
@@ -1198,12 +1198,12 @@ const SCEN5 = {
   ["Sept cas, dont un effectif nul", "Prompt C. Elle ajoute une saisie vide et un effectif à zéro. Si l'appli calcule 35,7 % sur 560 sans rien signaler, elle demande la correction de ce seul défaut, puis refait ses trois exemples."],
   ["Un relecteur sans mémoire", "Prompt D, dans une conversation neuve. Il cherche les appels vers un autre site, les clés et les données enregistrées. L'appli n'a besoin de rien garder : un cas fictif n'a pas de mémoire à tenir."],
   ["Une page publique, rien de secret", "Prompt E. Elle choisit GitHub Pages avec un dépôt public : le code sera lisible de tous, ce qui ne gêne pas pour une appli sans donnée. Elle ouvre le lien sur son téléphone, sans être connectée, et refait les trois exemples avant de donner l'adresse."]]),
- "lv": S("Une enseignante d'espagnol au collège et en lycée professionnel veut un minuteur pour l'oral de la situation B du bac pro : cinq minutes d'expression en continu, puis cinq minutes d'interaction. Elle le commande à l'IA. L'appli ne contient aucun nom d'élève.", [
-  ["Ce que l'écran annonce", "Prompt A. L'IA l'interroge, une question à la fois : qui regarde l'écran, à quel moment signaler le changement de phase, ce qui s'affiche à la fin. Les durées sont réglables, cinq et cinq par défaut."],
-  ["Trois repères chronométrés", "À 0 min 00 s, « expression en continu ». À 5 min 00 s, « interaction ». À 10 min 00 s, « fin de l'épreuve ». Le troisième exemple est une saisie erronée : une durée de zéro minute doit provoquer un message, pas un décompte."],
-  ["Sept cas, dont la pause", "Prompt C. Parmi eux : la mise en pause, la reprise, un second lancement en plein décompte. Elle teste ce qui se passe quand l'écran se verrouille, au lieu de le supposer."],
-  ["L'essai sur le poste des élèves", "Les élèves disposent d'un PC portable de la Région, sans droit d'administrateur : l'appli doit tourner dans le navigateur. Elle l'ouvre sur un de ces ordinateurs, puis fait passer le code au relecteur (prompt D)."],
-  ["Un fichier, pas une adresse", "Elle ne publie rien : le fichier est déposé dans l'espace de l'établissement. Prompt E pour le mode d'emploi de cinq lignes. Elle demande à l'administrateur ce qui est possible avant d'y compter."]]),
+ "lv": S("Une enseignante d'espagnol au collège et en lycée professionnel veut une dictée qui corrige, pour entraîner l'oreille de ses élèves avant la compréhension de l'oral : en bac pro, elle est évaluée au niveau A2+ en langue B et B1+ en langue A. L'appli lit une phrase, l'élève la tape, l'appli souligne les écarts. Les phrases sont les siennes ; l'appli ne contient aucun nom d'élève.", [
+   ["Ce que l'élève voit", "Prompt A. L'IA l'interroge, une question à la fois : où elle saisit ses phrases, lecture normale ou lente, combien d'écoutes permises, ce qui s'affiche à la fin. La lecture passe par la synthèse vocale du navigateur : rien à installer."],
+   ["Trois phrases au crayon", "« ¿Dónde está la estación? » tapée « Donde esta la estacion » : trois accents oubliés, signalés comme accents et non comme fautes. « Me gustaría reservar una habitación » tapée sans « una » : un mot manquant, un seul. Troisième exemple, la saisie vide : un message, pas un « bravo »."],
+   ["Le mot sauté, et la ñ", "Prompt C. Si l'élève saute le premier mot, une comparaison naïve compte tous les suivants comme faux : l'appli doit aligner les mots. Autre cas : « año » tapé « ano ». La ñ n'est pas un accent, le mot change de sens : c'est une faute entière."],
+   ["L'essai sur le PC de la Région", "Il faut une voix espagnole sur l'ordinateur. Dans Edge, les voix en ligne sont proposées aux pages web, sauf si l'administrateur les a désactivées. Elle ouvre l'appli sur un poste élève : sans voix espagnole, l'appli doit le dire au lieu de lire avec une voix française. Puis le relecteur (prompt D)."],
+   ["Un fichier, pas une adresse", "Elle ne publie rien : le fichier est déposé dans l'espace de l'établissement. Prompt E pour le mode d'emploi de cinq lignes. Elle demande à l'administrateur ce qui est possible avant d'y compter."]]),
  "maths": S("Un enseignant de mathématiques de première veut une appli pour s'entraîner aux évolutions successives : elle donne le taux global et l'évolution réciproque. Elle sert aux automatismes, à la maison. À l'épreuve anticipée, la calculatrice n'est pas autorisée.", [
   ["Ce que l'élève saisit", "Squelette B. Saisie : une ou deux évolutions en pourcentage. Affichage : le coefficient multiplicateur, le taux global, le taux de l'évolution réciproque. Contrainte : un seul fichier, aucune bibliothèque chargée depuis Internet."],
   ["Trois calculs au crayon", "+20 % puis −20 % donnent un coefficient de 0,96, soit −4 %. Une hausse de 50 % a pour réciproque une baisse de 33,3 %. Troisième exemple, la saisie erronée : −120 % n'a pas de sens, l'appli doit refuser."],
@@ -1714,7 +1714,7 @@ const EXEMPLES = {
   "mcv":{theme:"une caisse simulée : panier, remise, TVA et rendu de monnaie"},
   "log":{theme:"un calculateur de palettisation : colis par couche et hauteur de la palette"},
   "resp":{theme:"un planning des périodes en entreprise de trois classes, avec alerte de chevauchement"},
-  "lv":{theme:"un minuteur pour l'oral de la situation B : cinq minutes d'expression en continu, puis cinq minutes d'interaction"},
+  "lv":{theme:"une dictée qui lit une phrase en espagnol, à vitesse normale ou lente, et montre à l'élève les mots manquants et les accents oubliés"},
   "maths":{theme:"un entraînement aux évolutions successives : taux global et évolution réciproque"},
   "gestion":{theme:"le calcul de la part du télétravail dans un centre de relation clients de 540 salariés, dont 200 en télétravail"},
   "melec":{theme:"un calculateur de puissance et d'intensité, en monophasé et en triphasé, pour comparer une valeur mesurée à la valeur attendue"},
