@@ -502,7 +502,7 @@ const COMPTE_ELEVES = {gemini:"Compte Google personnel ou scolaire", chatgpt:"Au
 const ATELIERS = [
  {n:14, code:"A", c:["#6f8597","#a9bccc"], demi:"matin", niv:0, titre:"Chercher avec des sources", besoin:"Je veux une réponse que je peux vérifier",
   repart:"Une question de votre matière, sa réponse sourcée et deux sources que vous avez contrôlées.", pret:true},
- {n:15, code:"B", c:["#5f8a8b","#9cc7c7"], demi:"matin", niv:0, titre:"Un support en dix minutes", besoin:"Je veux tirer un support de mon cours, vite",
+ {n:15, code:"B", c:["#5f8a8b","#9cc7c7"], demi:"matin", niv:0, titre:"Un support en dix minutes", besoin:"Je veux tirer un support de mon cours",
   repart:"Un plan de diaporama ou une fiche de synthèse tiré de votre cours, et corrigé par vous.", pret:true},
  {n:1, c:["#2f9e8f","#5fd3c2"], demi:"matin", niv:1, titre:"Mieux demander", besoin:"Je veux de meilleures réponses dès la première demande",
   repart:"Trois demandes de votre quotidien réécrites, dont une rédigée par l'IA après vous avoir interrogé.", pret:true},
@@ -2009,7 +2009,7 @@ Cherche sur le web. Avant de répondre, dis-moi si ma question elle-même est ju
      "Corrigez vous-même une diapositive ou un paragraphe."]},
    {t:"Palier 3 · Je mets en forme", d:"5 min", steps:[
      "Collez le plan dans Keynote, PowerPoint ou Pages.",
-     "Option : collez-le dans Gamma. Il propose d'abord un plan : validez-le, puis cliquez sur « Générer » (environ trois minutes). Comptez 88 crédits pour six diapositives avec images IA (relevé le 30 novembre) ; le compte gratuit en offre 400, une seule fois. Relisez : Gamma a ajouté des formules absentes du plan.",
+     "Option : collez-le dans [Gamma](https://gamma.app/fr). Il propose d'abord un plan : validez-le, puis cliquez sur « Générer » (environ trois minutes). Comptez 88 crédits pour six diapositives avec images IA (relevé le 30 novembre) ; le compte gratuit en offre 400, une seule fois. Relisez : Gamma a ajouté des formules absentes du plan.",
      "Facultatif : le prompt D ajoute une question pour la classe à chaque diapositive."]}
   ],
   voies:[
@@ -3840,6 +3840,8 @@ Ne corrige pas l'assistant : propose seulement des phrases plus précises pour l
 /* ============================ RENDU ============================ */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* Lien dans une étape : [texte](https://adresse), appliqué après esc */
+const lien = s => s.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -3868,7 +3870,6 @@ function renderNav(current){
      <span class="sw" aria-hidden="true"></span><span class="num">${a.code || a.n}</span><span>${esc(a.titre)}</span>${a.pret ? "" : '<span class="wip">à venir</span>'}</a>`;
   $("#nav").innerHTML =
     `<a href="#accueil" ${current === "accueil" ? 'aria-current="page"' : ""}><span class="num">·</span><span>Accueil</span></a>
-     <a href="#journee" ${current === "journee" ? 'aria-current="page"' : ""}><span class="num">·</span><span>La journée</span></a>
      <div class="grp">Matin · pour moi</div>${ATELIERS.filter(a => a.demi === "matin").map(link).join("")}
      <div class="grp">Après-midi · avec mes élèves</div>${ATELIERS.filter(a => a.demi === "aprem").map(link).join("")}`;
 }
@@ -3894,20 +3895,6 @@ function viewAccueil(){
   <div class="cards">${ATELIERS.filter(a => a.demi === "matin").map(card).join("")}</div>
   <h3 class="sec">Après-midi <small>avec mes élèves et mes étudiants</small></h3>
   <div class="cards">${ATELIERS.filter(a => a.demi === "aprem").map(card).join("")}</div>`;
-}
-
-function viewJournee(){
-  const rows = [
-   ["Matin","Émargement","5 min"],["","Ouverture : chacun se situe (jamais, parfois, chaque semaine), puis l'échelle des niveaux, des premiers pas à la délégation","25 min"],
-   ["","Démonstration d'un agent au travail","10 min"],["","Ateliers au choix, deux rotations et une pause","2 h"],
-   ["","Chacun montre ce qu'il a fabriqué","20 min"],
-   ["Après-midi","Émargement","5 min"],["","Élèves et IA : apprendre avec, sans apprendre moins","20 min"],
-   ["","Ateliers au choix, deux rotations et une pause","2 h"],
-   ["","Partage, et l'essai que je mène en classe","20 min"],["","Questionnaire de satisfaction","10 min"]];
-  return `<div class="hero"><div class="eyebrow">Déroulé</div><h2>La journée</h2>
-   <p>Les temps communs sont courts. L'essentiel se passe en atelier, seul ou à deux, fiche ouverte.</p></div>
-   <section class="blk"><div class="tw"><table><thead><tr><th>Demi-journée</th><th>Temps</th><th>Durée</th></tr></thead>
-   <tbody>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div></section>`;
 }
 
 function viewAtelier(a){
@@ -3955,7 +3942,7 @@ function viewAtelier(a){
       .map(s => s === "{ecrire}" ? (O.aide ? f.ecrireAide : f.ecrire) : fill(s));
     return `<div class="palier"><h4>${esc(p.t)}</h4><div class="d">${p.d}</div><ul class="steps">${
       steps.map(s => { const id = "s" + a.n + "-" + ia + "-" + (idx++);
-        return `<li><label for="${id}"><input type="checkbox" id="${id}" data-step="${id}" ${done[id] ? "checked" : ""}><span>${esc(s)}</span></label></li>`; }).join("")
+        return `<li><label for="${id}"><input type="checkbox" id="${id}" data-step="${id}" ${done[id] ? "checked" : ""}><span>${lien(esc(s))}</span></label></li>`; }).join("")
     }</ul></div>`; }).join("");
 
   /* 3. Prompts : A ou B, puis C, puis D et E repliés */
@@ -4019,8 +4006,8 @@ function route(){
   const h = (location.hash || "#accueil").slice(1);
   const m = h.match(/^atelier-(\d+)$/);
   const a = m && ATELIERS.find(x => x.n === +m[1]);
-  const cur = a ? h : (h === "journee" ? "journee" : "accueil");
-  $("#view").innerHTML = a ? `<div class="at" style="${atStyle(a)}">${viewAtelier(a)}</div>` : (cur === "journee" ? viewJournee() : viewAccueil());
+  const cur = a ? h : "accueil";
+  $("#view").innerHTML = a ? `<div class="at" style="${atStyle(a)}">${viewAtelier(a)}</div>` : viewAccueil();
   renderNav(cur);
   window.scrollTo(0, 0);
 }
