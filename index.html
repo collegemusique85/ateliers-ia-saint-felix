@@ -152,6 +152,10 @@ ul.tight li{margin-bottom:6px}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
 .pick button{padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-weight:700}
 .pick button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pick button.reco{background:linear-gradient(120deg,#4285f4,#9b72cb);border-color:#7d7fe0;color:#fff}
+.pick button.reco[aria-pressed="true"]{background:linear-gradient(120deg,#4285f4,#9b72cb);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent);color:#fff}
+.pick button .tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.22);font-size:.78rem;font-weight:700}
+.note.reco{color:var(--ink)}
 .pick.small button{padding:6px 13px;font-weight:400;font-size:.92rem}
 .pick.small button[aria-pressed="true"]{font-weight:700}
 .pick-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px}
@@ -2687,6 +2691,8 @@ Ne réécris pas la réponse.`}
   ]
 },
 2:{
+  miseEnAvant:{ia:"gemini", badge:"À essayer",
+    texte:"Pour cet atelier, essayez Gemini Notebook : gratuit, il répond uniquement à partir de vos documents, avec des citations qui renvoient au passage d'origine."},
   duree:"55 min",
   palierIntro:"Chacun donne un carnet que vous pouvez interroger.",
   idee:[
@@ -4156,7 +4162,8 @@ function viewAtelier(a){
   const choix = `<section class="blk"><h3>D'abord, votre IA</h3>
     <p>Choisissez l'outil que vous allez utiliser, puis votre offre. Les étapes et les prompts s'y adaptent.</p>
     <div class="pick" role="group" aria-label="IA">${dispo.map(([k, v]) =>
-      `<button type="button" data-ia="${k}" aria-pressed="${k === ia}">${esc(v.nom)}</button>`).join("")}</div>
+      `<button type="button" data-ia="${k}" aria-pressed="${k === ia}"${f.miseEnAvant && f.miseEnAvant.ia === k ? ' class="reco"' : ""}>${esc(v.nom)}${f.miseEnAvant && f.miseEnAvant.ia === k ? `<span class="tag">${esc(f.miseEnAvant.badge)}</span>` : ""}</button>`).join("")}</div>
+    ${f.miseEnAvant && dispo.some(([k]) => k === f.miseEnAvant.ia) ? `<p class="note reco">${esc(f.miseEnAvant.texte)}</p>` : ""}
     ${Object.keys(I.offres).length > 1 ? `<div class="pick-row"><span class="lab">Votre offre</span><div class="pick small" role="group" aria-label="Offre">${["gratuit","payant"].map(k =>
       `<button type="button" data-offre="${k}" aria-pressed="${k === offre}">${esc(I.offres[k].label)}</button>`).join("")}</div></div>` : `<p class="note">${esc(O.label)}.</p>`}
     <div class="mine ia-card"><dl>
